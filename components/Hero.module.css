@@ -1,0 +1,156 @@
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 720px;
+  padding-top: var(--nav-h);
+  overflow: hidden;
+}
+
+.canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  /* Fades the automaton out from behind the text column. */
+  mask-image: radial-gradient(ellipse 640px 460px at center, transparent 0%, black 78%);
+  -webkit-mask-image: radial-gradient(
+    ellipse 640px 460px at center,
+    transparent 0%,
+    black 78%
+  );
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: 140px 24px 120px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.name {
+  font-size: 48px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0 0 16px;
+  color: var(--text-primary);
+}
+
+.role {
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  margin: 0;
+  min-height: 1.4em;
+}
+
+.char {
+  display: inline-block;
+  white-space: pre;
+}
+
+/* The visible role is split into decorative spans, so assistive tech reads
+   this copy instead. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/*
+ * Instead of a flat crossfade, characters are born and die on a scattered
+ * schedule - the text settles in the way a Life field does.
+ */
+.charIn {
+  animation: cellBirth 180ms var(--ease-out) both;
+  animation-delay: var(--d);
+}
+
+.charOut {
+  animation: cellDeath 180ms var(--ease-inout) both;
+  animation-delay: var(--d);
+}
+
+@keyframes cellBirth {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cellDeath {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.meta {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-top: 32px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.metaOpen {
+  color: var(--text-secondary);
+}
+
+@media (max-width: 720px) {
+  .hero {
+    min-height: 600px;
+  }
+  .content {
+    padding: 96px 24px 80px;
+  }
+  .name {
+    font-size: 38px;
+  }
+  .canvas {
+    /* Tighter ellipse so the text column stays clear on narrow screens. */
+    mask-image: radial-gradient(ellipse 360px 420px at center, transparent 0%, black 82%);
+    -webkit-mask-image: radial-gradient(
+      ellipse 360px 420px at center,
+      transparent 0%,
+      black 82%
+    );
+  }
+  .meta {
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .charIn,
+  .charOut {
+    animation: none;
+  }
+}

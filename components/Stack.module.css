@@ -1,0 +1,70 @@
+.groups {
+  border-top: 1px solid var(--border);
+}
+
+.group {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 24px;
+  align-items: start;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.groupLabel {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  line-height: 24px;
+  padding-top: 2px;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 24px;
+  color: var(--text-secondary);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.icon {
+  flex-shrink: 0;
+  opacity: 0.55;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.tool:hover {
+  color: var(--text-primary);
+}
+
+.tool:hover .icon {
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .group {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 18px 0;
+  }
+  .groupLabel {
+    line-height: 1;
+    padding-top: 0;
+  }
+  .tools {
+    gap: 8px 16px;
+  }
+}

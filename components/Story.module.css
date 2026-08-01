@@ -1,0 +1,110 @@
+/* The single inverted element on the page. */
+.cta {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  background: var(--inverted-bg);
+  color: var(--inverted-fg);
+  border: none;
+  border-radius: var(--radius);
+  padding: 14px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: opacity var(--dur) var(--ease-inout);
+}
+
+.cta:hover {
+  opacity: 0.88;
+}
+
+.arrow {
+  display: inline-block;
+  transition: transform var(--dur) var(--ease-inout);
+}
+
+.arrowOpen {
+  transform: rotate(180deg);
+}
+
+.body {
+  margin-top: 32px;
+}
+
+.p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text-primary);
+  margin: 0 0 20px;
+}
+
+.pMuted {
+  composes: p;
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+}
+
+.canvasWrap {
+  width: 100%;
+  max-width: 600px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+  overflow: hidden;
+}
+
+.canvas {
+  cursor: crosshair;
+  /* The automaton fixes its own pixel size; keep it from overflowing the frame.
+     Clicks map through the rendered box, so scaling stays accurate. */
+  max-width: 100%;
+  height: auto;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.btn {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur) var(--ease-inout);
+}
+
+.btn:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+.btnActive {
+  composes: btn;
+  background: var(--inverted-bg);
+  color: var(--inverted-fg);
+}
+
+.btnActive:hover {
+  color: var(--inverted-fg);
+  opacity: 0.88;
+}
+
+.hint {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--text-disabled);
+  margin: 12px 0 0;
+}

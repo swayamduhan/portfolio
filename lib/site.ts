@@ -1,0 +1,156 @@
+import type { PatternName } from "./patterns";
+
+export const EMAIL = "workplace.swayam@gmail.com";
+
+export const SOCIALS = [
+  { label: "GH", name: "GitHub", href: "https://github.com/swayamduhan" },
+  { label: "X", name: "X", href: "https://x.com/swayam0d" },
+  { label: "LC", name: "LeetCode", href: "https://leetcode.com/u/swayamduhan" },
+] as const;
+
+/** Cycled under the hero name. Add freely - the transition adapts to length. */
+export const ROLES = [
+  "Design Engineer",
+  "Full-Stack Developer",
+  "Works Well With Agents",
+] as const;
+
+export interface Project {
+  id: string;
+  title: string;
+  outcome: string;
+  role: string;
+  year: string;
+  pattern: PatternName;
+  detail: string;
+  tags: string[];
+  /**
+   * TODO(swayam): fill these in and the links render automatically.
+   * Left empty on purpose - shipping guessed URLs would mean broken links.
+   */
+  repo?: string;
+  live?: string;
+}
+
+/**
+ * Copy is verbatim from the brief. Tags are corrected against the resume where
+ * the two disagreed (Blinkpay queues on Redis not Kafka; LinkUp is React on
+ * EC2; Skytrack is a Next.js/Puppeteer scraper, not Go).
+ */
+export const PROJECTS: Project[] = [
+  {
+    id: "blinkpay",
+    title: "Blinkpay",
+    outcome: "Industrial-grade payment application",
+    role: "Full-Stack · Payments",
+    year: "2025",
+    pattern: "glider",
+    detail:
+      "Handles settlement, reconciliation and fraud checks with the throughput guarantees you’d expect from a bank, not a startup demo.",
+    tags: ["Go", "PostgreSQL", "gRPC", "Redis", "Turborepo"],
+  },
+  {
+    id: "linkup",
+    title: "LinkUp",
+    outcome: "P2P random WebRTC calling",
+    role: "Full-Stack · Realtime",
+    year: "2025",
+    pattern: "lwss",
+    detail:
+      "Matches strangers into peer-to-peer video calls with no relay server in the happy path — signaling only, media stays P2P.",
+    tags: ["WebRTC", "WebSockets", "React", "CoTurn", "EC2"],
+  },
+  {
+    id: "hylis",
+    title: "HyLIS",
+    outcome: "Hybrid database search engine — B+tree, learned indexing, vector search",
+    role: "Systems · Search",
+    year: "2024",
+    pattern: "toad",
+    detail:
+      "A search engine that mixes exact B+tree lookups, learned indexes, and vector similarity in one query path.",
+    tags: ["C/C++", "Python", "PyTorch", "HNSW", "B+Tree"],
+  },
+  {
+    id: "experimental-gallery",
+    title: "Experimental Gallery",
+    outcome: "A running log of design experimentals",
+    role: "Design · R&D",
+    year: "2026",
+    pattern: "beacon",
+    detail:
+      "A running log of interaction and rendering experiments — some load-bearing ideas, some just for the fun of the physics.",
+    tags: ["Three.js", "GLSL", "GSAP"],
+  },
+  {
+    id: "skytrack",
+    title: "Skytrack",
+    outcome: "Flight scraper that notifies you on price drops",
+    role: "Full-Stack · Automation",
+    year: "2024",
+    pattern: "blinker",
+    detail:
+      "Watches routes around the clock and pings the moment a fare drops below your threshold.",
+    tags: ["Next.js", "Puppeteer", "PostgreSQL", "Prisma", "Docker"],
+  },
+];
+
+export interface StackGroup {
+  label: string;
+  tools: string[];
+}
+
+/** Grouped to match the resume's own taxonomy, so the two read consistently. */
+export const STACK: StackGroup[] = [
+  {
+    label: "Languages",
+    tools: ["Go", "TypeScript", "JavaScript", "C/C++", "SQL", "GLSL", "HTML", "CSS"],
+  },
+  {
+    label: "Frameworks",
+    tools: [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Three.js",
+      "Echo",
+      "Hono.js",
+      "Express.js",
+      "Gorilla WS",
+      "GSAP",
+      "Motion",
+      "Prisma ORM",
+      "Jotai",
+      "Zustand",
+      "Cannon.js",
+    ],
+  },
+  {
+    label: "Data",
+    tools: ["PostgreSQL", "MongoDB", "Redis", "Kafka"],
+  },
+  {
+    label: "Infra",
+    tools: [
+      "Docker",
+      "Kubernetes",
+      "Nginx",
+      "Terraform",
+      "AWS",
+      "GCP",
+      "Azure",
+      "gRPC",
+      "REST APIs",
+      "WebSockets",
+      "WebRTC",
+    ],
+  },
+  {
+    label: "Tooling",
+    tools: ["Git", "GitHub Actions", "Jenkins CI/CD", "Turborepo", "Figma"],
+  },
+  {
+    label: "Other",
+    tools: ["OAuth", "JWT", "CMS", "Cookies"],
+  },
+];
