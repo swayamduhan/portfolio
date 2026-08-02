@@ -69,6 +69,49 @@
   margin-top: 16px;
 }
 
+/* Demos sit on their own row, under the transport controls. */
+.demos {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.demosLabel {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-disabled);
+  margin-right: 4px;
+}
+
+.btnSmall {
+  composes: btn;
+  padding: 7px 12px;
+  font-size: 11px;
+}
+
+/* The selected demo reads as selected without borrowing the inverted fill,
+   which belongs to PLAY and the story CTA. */
+.btnSelected {
+  composes: btnSmall;
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+  background: var(--surface-2);
+}
+
+.caption {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 560px;
+  margin: 16px 0 0;
+}
+
 .btn {
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 12px;

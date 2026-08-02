@@ -167,8 +167,8 @@ export function Hero() {
       <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
 
       <div className={styles.content}>
-        <div className={styles.eyebrow}>Design Engineer</div>
-        <h1 className={styles.name}>Swayam Duhan</h1>
+        <div className={styles.eyebrow}></div>
+        <h1 className={styles.name}>swayam duhan</h1>
 
         <p className={styles.role}>
           {/* Announce the role once; the per-character spans are decoration. */}
@@ -189,12 +189,12 @@ export function Hero() {
         </p>
 
         <div className={styles.meta}>
-          <span>India · Remote</span>
+          <span>india · remote</span>
           <span aria-hidden="true">·</span>
           {/* suppressHydrationWarning: the clock is client-only by nature. */}
           <span suppressHydrationWarning>{localTime ? `${localTime} IST` : "— IST"}</span>
           <span aria-hidden="true">·</span>
-          <span className={styles.metaOpen}>Open to work</span>
+          <span className={styles.metaOpen}>open to work</span>
         </div>
       </div>
     </section>

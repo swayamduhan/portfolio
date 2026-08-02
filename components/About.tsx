@@ -10,13 +10,12 @@ export function About() {
         same problem.
       </p>
       <p className={styles.p}>
-        I love exploring new tech and learning as I go. LLMs make that exploration
+        I love exploring all sorts of new & old tech including stuff like Computer Graphics <span className={styles.span}>(I want to make my own Raytracing engine soon and did I tell I love WebGL?)</span>, Neural Networks, Design Explorations, and maybe Distributed Systems one day <span className={styles.span}>(kind of know things about blockchains so far)</span>. And LLMs make that exploration
         absurdly fast compared to how it used to be — most of what I build now starts as
         a conversation.
       </p>
       <p className={styles.p}>
-        Somewhere in there, sunk cost fallacy got me this far — I wanted to win, and
-        eventually I didn&rsquo;t have a choice.
+        Somewhere in there, sunk cost fallacy got me this far — and eventually I didn't have a choice to quit.
       </p>
     </Section>
   );

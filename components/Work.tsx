@@ -139,7 +139,7 @@ export function Work() {
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   return (
-    <Section id="work" label="Work">
+    <Section id="work" label="Work (pls wait, need to bring my projects up again, i ran out of ec2)">
       <div className={styles.list}>
         {PROJECTS.map((project) => (
           <WorkRow

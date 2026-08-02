@@ -10,3 +10,7 @@
   margin-bottom: 0;
   color: var(--text-secondary);
 }
+
+.span {
+  color: var(--text-secondary);
+}

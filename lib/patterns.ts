@@ -121,6 +121,51 @@ export function transform(pattern: Pattern, rot: number, flip: boolean): Pattern
   return cells;
 }
 
+/**
+ * Eater 1, "the fishhook". Absorbs a glider that strikes it and repairs itself
+ * within four generations, so it can keep eating indefinitely.
+ */
+export const EATER: Pattern = [
+  [0, 0],
+  [1, 0],
+  [0, 1],
+  [2, 1],
+  [2, 2],
+  [2, 3],
+  [3, 3],
+];
+
+/** Period-3 oscillator, 13x13, four-fold symmetric. */
+export const PULSAR: Pattern = [
+  ...[2, 3, 4, 8, 9, 10].flatMap((x) => [[x, 0], [x, 5], [x, 7], [x, 12]] as const),
+  ...[0, 5, 7, 12].flatMap(
+    (x) => [[x, 2], [x, 3], [x, 4], [x, 8], [x, 9], [x, 10]] as const
+  ),
+] as Pattern;
+
+/**
+ * Acorn: seven cells that refuse to settle. A methuselah - it churns for
+ * thousands of generations before stabilising.
+ */
+export const ACORN: Pattern = [
+  [1, 0],
+  [3, 1],
+  [0, 2],
+  [1, 2],
+  [4, 2],
+  [5, 2],
+  [6, 2],
+];
+
+/** R-pentomino: five cells, ~1100 generations of chaos. */
+export const R_PENTOMINO: Pattern = [
+  [1, 0],
+  [2, 0],
+  [0, 1],
+  [1, 1],
+  [1, 2],
+];
+
 /** Gosper glider gun - the playground's default seed. */
 export const GOSPER_GUN: Pattern = [
   [24, 0],
