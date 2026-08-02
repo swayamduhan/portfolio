@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createAutomaton, type Automaton } from "@/lib/automaton";
+import { replenishIfStalled, seedHeroField } from "@/lib/heroSeed";
 import { generationCounter } from "@/lib/generation";
 import { ROLES } from "@/lib/site";
 import { useReducedMotion } from "@/lib/useReducedMotion";
@@ -66,10 +67,13 @@ export function Hero() {
         opacityMax: 0.1,
         onStep: (gen) => {
           generationCounter.value = gen;
+          // Cheap to check, and only every few seconds.
+          // Every ~6s at 10 gen/sec - caps how long a dead field can linger.
+          if (gen % 60 === 0 && auto) replenishIfStalled(auto);
         },
       });
       autoRef.current = auto;
-      auto.randomize(0.025);
+      seedHeroField(auto);
       if (reduced) auto.redraw();
       else auto.start();
     };

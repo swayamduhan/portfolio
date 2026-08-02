@@ -50,6 +50,14 @@ export interface Automaton {
   redraw(): void;
   isRunning(): boolean;
   generation(): number;
+  /** Live cell count. Used to detect a field that has burnt itself out. */
+  population(): number;
+  /**
+   * Cells that changed state on the last generation. A field can be well
+   * populated and still be visually dead - all still lifes, nothing moving -
+   * so this, not population, is what says whether anything is happening.
+   */
+  activity(): number;
   destroy(): void;
 }
 
@@ -99,6 +107,7 @@ export function createAutomaton(
   let rafId: number | null = null;
   let lastTick = 0;
   let generation = 0;
+  let lastChanged = 0;
   let destroyed = false;
 
   const idx = (x: number, y: number) => y * cols + x;
@@ -117,6 +126,7 @@ export function createAutomaton(
   }
 
   function step(now: number): void {
+    let changed = 0;
     for (let y = 0; y < rows; y++) {
       for (let x = 0; x < cols; x++) {
         const i = idx(x, y);
@@ -124,10 +134,12 @@ export function createAutomaton(
         const wasAlive = alive[i] === 1;
         const willLive = wasAlive ? n === 2 || n === 3 : n === 3;
         next[i] = willLive ? 1 : 0;
+        if (wasAlive !== willLive) changed++;
         if (wasAlive && !willLive) deathAt[i] = now;
         if (!wasAlive && willLive) opacity[i] = randomOpacity();
       }
     }
+    lastChanged = changed;
     const swap = alive;
     alive = next;
     next = swap;
@@ -238,6 +250,14 @@ export function createAutomaton(
     },
     generation() {
       return generation;
+    },
+    population() {
+      let n = 0;
+      for (let i = 0; i < size; i++) n += alive[i];
+      return n;
+    },
+    activity() {
+      return lastChanged;
     },
     destroy() {
       this.stop();
