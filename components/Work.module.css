@@ -10,19 +10,66 @@
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  gap: 12px;
   width: 100%;
   padding: 24px 16px;
-  background: transparent;
-  border: none;
-  text-align: left;
-  cursor: pointer;
   transition: background-color var(--dur) var(--ease-inout);
 }
 
 .row:hover {
   background-color: var(--surface-1);
+}
+
+/* Carries the click target for expanding the row; the links sit beside it. */
+.rowToggle {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Stacked, not side by side: it costs no extra row height (two 26px squares
+   plus the gap comes to 58px, near the 56px seed canvas beside them) and gives
+   the title and outcome back the horizontal space. */
+.links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.iconLink {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+a.iconLink:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+/* Visible, so the row layout is final, but clearly not yet wired up. */
+.iconLinkPending {
+  opacity: 0.35;
+  cursor: default;
 }
 
 .left {
@@ -62,7 +109,7 @@
 }
 
 .row:hover .canvas,
-.row:focus-visible .canvas {
+.rowToggle:focus-visible .canvas {
   opacity: 1;
 }
 
@@ -80,56 +127,23 @@
   display: block;
 }
 
-.panel {
-  padding: 20px 16px 28px;
-}
-
-.detail {
-  font-size: 14px;
-  line-height: 1.65;
-  color: var(--text-secondary);
-  max-width: 560px;
-  margin: 0 0 16px;
-}
-
-.tags {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-.tag {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  color: var(--text-secondary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 4px 8px;
-  line-height: 1.3;
-}
-
-.linkTag {
-  composes: tag;
-  transition:
-    border-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out);
-}
-
-.linkTag:hover {
-  border-color: var(--border-hover);
-  color: var(--text-primary);
-}
-
 @media (max-width: 640px) {
   .row {
-    gap: 16px;
+    gap: 8px;
     padding: 20px 12px;
+  }
+  .rowToggle {
+    gap: 12px;
   }
   /* The seed canvases are hover-only affordances - no place for them on touch. */
   .canvas {
     display: none;
+  }
+  /* Touch has no hover to lean on, and the canvas is gone here, so the links
+     can afford to be a larger target. */
+  .iconLink {
+    width: 30px;
+    height: 30px;
   }
   .panel {
     padding: 0 12px 24px;

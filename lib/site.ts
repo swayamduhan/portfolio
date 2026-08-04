@@ -29,12 +29,23 @@ export interface Project {
   detail: string;
   tags: string[];
   /**
-   * TODO(swayam): fill these in and the links render automatically.
-   * Left empty on purpose - shipping guessed URLs would mean broken links.
+   * TODO(swayam): swap "#" for the real URLs. While a value is "#" the button
+   * still renders, but dimmed and inert - so nothing ships as a link that
+   * silently jumps to the top of the page.
    */
   repo?: string;
   live?: string;
 }
+
+/** A link slot that is visible but not yet wired up. */
+export const PLACEHOLDER_LINK = "#";
+
+/**
+ * Rendered markdown bodies, keyed by project id. Declared here rather than in
+ * lib/projectContent.ts so client components can reference the type without
+ * importing a server-only module.
+ */
+export type ProjectBodies = Record<string, string>;
 
 /**
  * Copy is verbatim from the brief. Tags are corrected against the resume where
@@ -52,6 +63,8 @@ export const PROJECTS: Project[] = [
     detail:
       "A search engine that mixes exact B+tree lookups, learned indexes, and vector similarity in one query path.",
     tags: ["C/C++", "Python", "PyTorch", "HNSW", "B+Tree"],
+    repo: PLACEHOLDER_LINK,
+    live: PLACEHOLDER_LINK,
   },
   {
     id: "blinkpay",
@@ -63,6 +76,8 @@ export const PROJECTS: Project[] = [
     detail:
       "Handles settlement, reconciliation and payment failure-safeguards with the throughput guarantees you’d expect from a bank, not a startup demo.",
     tags: ["Go", "PostgreSQL", "gRPC", "Redis", "Turborepo"],
+    repo: PLACEHOLDER_LINK,
+    live: PLACEHOLDER_LINK,
   },
   {
     id: "linkup",
@@ -74,6 +89,8 @@ export const PROJECTS: Project[] = [
     detail:
       "Matches strangers into peer-to-peer video calls with no relay server in the happy path — signaling only, media stays P2P.",
     tags: ["WebRTC", "WebSockets", "React", "CoTurn", "EC2"],
+    repo: PLACEHOLDER_LINK,
+    live: PLACEHOLDER_LINK,
   },
   {
     id: "experimental-gallery",
@@ -85,6 +102,8 @@ export const PROJECTS: Project[] = [
     detail:
       "A running log of interaction and rendering experiments — some load-bearing ideas, some just for the fun of the physics.",
     tags: ["Three.js", "GLSL", "GSAP", "Motion"],
+    repo: PLACEHOLDER_LINK,
+    live: PLACEHOLDER_LINK,
   },
   {
     id: "skytrack",
@@ -96,6 +115,8 @@ export const PROJECTS: Project[] = [
     detail:
       "Watches routes around the clock and pings the moment a fare drops below your threshold.",
     tags: ["Next.js", "Puppeteer", "PostgreSQL", "Prisma", "Docker"],
+    repo: PLACEHOLDER_LINK,
+    live: PLACEHOLDER_LINK,
   },
 ];
 
