@@ -10,13 +10,11 @@ export const SOCIALS = [
 
 /** Cycled under the hero name. Add freely - the transition adapts to length. */
 export const ROLES = [
-  "helloooo :3",
-  "design engineer",
-  "click / hover on the game of life behind me btw",
-  "full stack dev",
-  "yes, i can work with agents",
-  "probably awake rn or maybe not",
-  "git add, commit -am and push, trust :)"
+  "HELLOOOOO :3",
+  "Design Engineer",
+  "Click / Hover on the Game of Life behind me btw",
+  "Outside the cage of limiting beliefs",
+  "Building from commits to customers"
 ] as const;
 
 export interface Project {
@@ -63,8 +61,8 @@ export const PROJECTS: Project[] = [
     detail:
       "A search engine that mixes exact B+tree lookups, learned indexes, and vector similarity in one query path.",
     tags: ["C/C++", "Python", "PyTorch", "HNSW", "B+Tree"],
-    repo: PLACEHOLDER_LINK,
-    live: PLACEHOLDER_LINK,
+    repo: "https://github.com/swayamduhan/hylis",
+    live: "https://hylis.swym.site",
   },
   {
     id: "blinkpay",
@@ -76,8 +74,8 @@ export const PROJECTS: Project[] = [
     detail:
       "Handles settlement, reconciliation and payment failure-safeguards with the throughput guarantees you’d expect from a bank, not a startup demo.",
     tags: ["Go", "PostgreSQL", "gRPC", "Redis", "Turborepo"],
-    repo: PLACEHOLDER_LINK,
-    live: PLACEHOLDER_LINK,
+    repo: "https://github.com/swayamduhan/blinkpay",
+    live: "blinkpay.swym.site",
   },
   {
     id: "linkup",
@@ -89,8 +87,8 @@ export const PROJECTS: Project[] = [
     detail:
       "Matches strangers into peer-to-peer video calls with no relay server in the happy path — signaling only, media stays P2P.",
     tags: ["WebRTC", "WebSockets", "React", "CoTurn", "EC2"],
-    repo: PLACEHOLDER_LINK,
-    live: PLACEHOLDER_LINK,
+    repo: "https://github.com/swayamduhan/linkup",
+    live: "https://linkup.swym.site",
   },
   {
     id: "experimental-gallery",
@@ -102,8 +100,8 @@ export const PROJECTS: Project[] = [
     detail:
       "A running log of interaction and rendering experiments — some load-bearing ideas, some just for the fun of the physics.",
     tags: ["Three.js", "GLSL", "GSAP", "Motion"],
-    repo: PLACEHOLDER_LINK,
-    live: PLACEHOLDER_LINK,
+    repo: "https://github.com/swayamduhan/experimentals",
+    live: "https://experimentals.swym.site",
   },
   {
     id: "skytrack",
@@ -115,8 +113,8 @@ export const PROJECTS: Project[] = [
     detail:
       "Watches routes around the clock and pings the moment a fare drops below your threshold.",
     tags: ["Next.js", "Puppeteer", "PostgreSQL", "Prisma", "Docker"],
-    repo: PLACEHOLDER_LINK,
-    live: PLACEHOLDER_LINK,
+    repo: "https://github.com/swayamduhan/skytrack",
+    live: "https://skytrack.swym.site",
   },
 ];
 

@@ -168,7 +168,7 @@ export function Hero() {
 
       <div className={styles.content}>
         <div className={styles.eyebrow}></div>
-        <h1 className={styles.name}>swayam duhan</h1>
+        <h1 className={styles.name}>Swayam Duhan</h1>
 
         <p className={styles.role}>
           {/* Announce the role once; the per-character spans are decoration. */}
